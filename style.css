@@ -1167,3 +1167,40 @@ html.intro-on h2.rv.in::after {
     }
 
 }
+/* ==========================================
+   INFORMACIÓN DE VIDEOS
+========================================== */
+
+.video-info {
+    padding: 1.2rem;
+    text-align: center;
+}
+
+.video-info h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.3rem;
+}
+
+.video-info p {
+    font-size: 0.85rem;
+    color: #888888;
+}
+
+/* ==========================================
+   TÍTULOS DE CATEGORÍAS DE VIDEOS
+========================================== */
+
+.categoria-video > h3 {
+    width: 100%;
+    text-align: center;
+    margin: 0 auto 50px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.video-item {
+    margin-bottom: 30px;
+}
