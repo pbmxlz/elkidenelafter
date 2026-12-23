@@ -1,27 +1,40 @@
 
 /* =========================================================
    ELKIDENELAFTER — PORTFOLIO
-   CSS COMPLETO
+   STYLESHEET COMPLETO
 ========================================================= */
 
 
 /* =========================================================
-   VARIABLES Y RESET
+   01. VARIABLES
 ========================================================= */
 
 :root {
-    --background: #0d0d0d;
-    --surface: #151515;
-    --surface-light: #1c1c1c;
-    --border: #292929;
+    --background: #0b0b0b;
+    --surface: #111111;
+    --surface-light: #181818;
+    --surface-hover: #202020;
 
-    --white: #ffffff;
-    --text: #d5d5d5;
-    --muted: #999999;
+    --border: #292929;
+    --border-light: #383838;
+
+    --white: #f5f5f5;
+    --text: #d0d0d0;
+    --muted: #858585;
+
     --accent: #E5B800;
 
-    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --transition: 0.35s var(--ease);
+
+    --header-height: 82px;
+    --container: 1400px;
 }
+
+
+/* =========================================================
+   02. RESET
+========================================================= */
 
 * {
     margin: 0;
@@ -31,58 +44,81 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: calc(var(--header-height) + 20px);
 }
 
 body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
     font-family: Arial, Helvetica, sans-serif;
+
     background: var(--background);
     color: var(--white);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
 }
 
 a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.3s ease;
 }
 
-a:hover {
-    color: var(--accent);
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+::selection {
+    background: var(--white);
+    color: var(--background);
 }
 
 
 /* =========================================================
-   HEADER
+   03. HEADER
 ========================================================= */
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 14px 60px;
-
-    background: rgba(20, 20, 20, 0.95);
-
     position: sticky;
     top: 0;
     z-index: 1000;
 
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(10px);
+    width: 100%;
+    min-height: var(--header-height);
 
-    animation: headerIn 0.8s var(--ease-out) backwards;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px clamp(20px, 5vw, 75px);
+
+    background: rgba(12, 12, 12, 0.94);
+
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    animation: headerIn 0.8s var(--ease) backwards;
 
     transition:
-        background 0.4s ease,
-        box-shadow 0.4s ease,
-        border-color 0.4s ease;
+        background var(--transition),
+        box-shadow var(--transition);
 }
 
 header.scrolled {
-    background: rgba(12, 12, 12, 0.92);
-    border-bottom-color: #333333;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    background: rgba(8, 8, 8, 0.97);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
 }
 
 header::after {
@@ -93,7 +129,7 @@ header::after {
     bottom: -1px;
 
     width: 100%;
-    height: 2px;
+    height: 1px;
 
     background: var(--white);
 
@@ -106,43 +142,50 @@ header::after {
 
 /* LOGO */
 
-.logo img {
-    width: 65px;
-    display: block;
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
 
-    transition: transform 0.5s var(--ease-out);
+.logo img {
+    display: block;
+    width: 62px;
+    height: auto;
+
+    transition: transform 0.5s var(--ease);
 }
 
 .logo img:hover {
-    transform: scale(1.08) rotate(-4deg);
+    transform: scale(1.06);
 }
 
 
 /* =========================================================
-   NAVEGACIÓN
+   04. NAVEGACIÓN
 ========================================================= */
 
 nav ul {
     display: flex;
     align-items: center;
+    gap: clamp(18px, 3vw, 42px);
 
     list-style: none;
-    gap: 40px;
 }
 
 nav a {
     position: relative;
+
     display: inline-block;
 
-    color: var(--text);
+    color: var(--muted);
 
-    font-size: 14px;
-    font-weight: bold;
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: 1.5px;
+    text-transform: uppercase;
 
-    transition:
-        color 0.3s ease,
-        transform 0.3s var(--ease-out);
+    transition: color var(--transition);
 }
 
 nav a::after {
@@ -150,19 +193,19 @@ nav a::after {
 
     position: absolute;
     left: 0;
-    bottom: -7px;
+    bottom: -8px;
 
     width: 0;
-    height: 2px;
+    height: 1px;
 
     background: var(--white);
 
-    transition: width 0.4s var(--ease-out);
+    transition: width 0.4s var(--ease);
 }
 
-nav a:hover {
+nav a:hover,
+nav a.is-active {
     color: var(--white);
-    transform: translateY(-2px);
 }
 
 nav a:hover::after,
@@ -170,84 +213,85 @@ nav a.is-active::after {
     width: 100%;
 }
 
-nav a.is-active {
-    color: var(--white);
-}
-
 
 /* =========================================================
-   HERO
+   05. HERO
 ========================================================= */
 
 #hero,
 #hero-proyectos {
-    min-height: 42vh;
+    position: relative;
+
+    min-height: 440px;
 
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 90px 25px;
 
     text-align: center;
 
-    padding: 60px 20px;
-
     background:
         radial-gradient(
-            circle at center,
-            #1c1c1c 0%,
-            var(--background) 65%
+            ellipse at 50% 40%,
+            #1b1b1b 0%,
+            #101010 42%,
+            var(--background) 78%
         );
 }
 
 #hero h1,
 #hero-proyectos h1 {
-    font-size: clamp(45px, 7vw, 80px);
+    font-size: clamp(42px, 7vw, 86px);
     font-weight: 900;
-    letter-spacing: -2px;
-    line-height: 1;
+    letter-spacing: -3px;
+    line-height: 1.05;
 
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 
-    animation: heroIn 1.1s var(--ease-out) 0.15s backwards;
+    animation: heroIn 1s var(--ease) 0.15s backwards;
 }
 
 #hero p,
 #hero-proyectos p {
-    max-width: 600px;
+    max-width: 620px;
 
-    color: #a8a8a8;
+    color: var(--muted);
 
-    font-size: 17px;
-    letter-spacing: 1px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.9;
+    letter-spacing: 0.8px;
 
-    animation: heroIn 1s var(--ease-out) 0.45s backwards;
+    animation: heroIn 1s var(--ease) 0.35s backwards;
 }
 
 
 /* =========================================================
-   SECCIONES
+   06. SECCIONES GENERALES
 ========================================================= */
 
 #visuales,
 #discos,
 #singles,
 #videos {
-    max-width: 1400px;
-    margin: auto;
+    width: 100%;
+    max-width: var(--container);
 
-    padding: 90px 50px;
+    margin: 0 auto;
+
+    padding: 105px clamp(22px, 4vw, 65px);
 }
 
 #singles,
 #videos {
-    border-top: 1px solid #242424;
+    border-top: 1px solid #222222;
 }
 
 
 /* =========================================================
-   TÍTULOS DE SECCIONES
+   07. TÍTULOS
 ========================================================= */
 
 #visuales h2,
@@ -256,13 +300,13 @@ nav a.is-active {
 #videos h2 {
     position: relative;
 
+    margin-bottom: 65px;
+
     text-align: center;
 
-    font-size: 38px;
+    font-size: clamp(26px, 3vw, 38px);
     font-weight: 800;
     letter-spacing: 2px;
-
-    margin-bottom: 55px;
 }
 
 #visuales h2::after,
@@ -270,58 +314,67 @@ nav a.is-active {
 #singles h2::after,
 #videos h2::after {
     content: "";
+
     display: block;
 
-    width: 45px;
-    height: 3px;
+    width: 42px;
+    height: 2px;
+
+    margin: 20px auto 0;
 
     background: var(--white);
-
-    margin: 18px auto 0;
 }
 
 
 /* =========================================================
-   GALERÍAS
+   08. GALERÍAS
 ========================================================= */
 
 .galeria {
     display: grid;
 
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(280px, 1fr)
-    );
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    gap: 30px;
+    gap: clamp(15px, 2.2vw, 30px);
+
+    width: 100%;
 }
 
 
 /* =========================================================
-   TARJETAS
+   09. TARJETAS
 ========================================================= */
 
 .item {
     position: relative;
+    isolation: isolate;
+
     overflow: hidden;
 
-    border-radius: 4px;
-    background: #161616;
+    min-width: 0;
+
+    background: var(--surface);
+
+    border: 1px solid rgba(255, 255, 255, 0.035);
 
     cursor: pointer;
 
-    transition: box-shadow 0.5s ease;
+    transition:
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.4s var(--ease);
 }
 
 .item:hover {
+    border-color: rgba(255, 255, 255, 0.13);
+
     box-shadow:
-        0 24px 44px rgba(0, 0, 0, 0.6),
-        0 0 0 1px rgba(255, 255, 255, 0.08);
+        0 20px 45px rgba(0, 0, 0, 0.45);
 }
 
 
 /* =========================================================
-   IMÁGENES DE GALERÍA
+   10. IMÁGENES
 ========================================================= */
 
 .item img {
@@ -332,16 +385,19 @@ nav a.is-active {
 
     object-fit: cover;
 
-    transition: filter 0.6s ease;
+    transition:
+        transform 0.7s var(--ease),
+        filter 0.5s ease;
 }
 
 .item:hover img {
-    filter: brightness(0.9) contrast(1.06);
+    transform: scale(1.035);
+    filter: brightness(0.82);
 }
 
 
 /* =========================================================
-   OVERLAY DE TARJETAS
+   11. OVERLAY
 ========================================================= */
 
 .item::after {
@@ -350,18 +406,20 @@ nav a.is-active {
     position: absolute;
     inset: 0;
 
+    z-index: 2;
+
     background:
         linear-gradient(
             to top,
-            rgba(0, 0, 0, 0.25),
-            transparent 50%
+            rgba(0, 0, 0, 0.82),
+            transparent 55%
         );
 
     opacity: 0;
 
-    transition: opacity 0.4s ease;
-
     pointer-events: none;
+
+    transition: opacity 0.4s ease;
 }
 
 .item:hover::after {
@@ -370,12 +428,16 @@ nav a.is-active {
 
 
 /* =========================================================
-   PORTADAS Y CONTRAPORTADAS
+   12. PORTADAS Y CONTRAPORTADAS
 ========================================================= */
 
 .portada-disco {
     position: relative;
+
+    width: 100%;
     aspect-ratio: 1 / 1;
+
+    overflow: hidden;
 }
 
 .portada-disco .portada-front,
@@ -389,59 +451,62 @@ nav a.is-active {
     object-fit: cover;
 
     transition:
-        opacity 0.35s ease,
-        transform 0.6s ease,
-        filter 0.6s ease;
+        opacity 0.45s ease,
+        transform 0.7s var(--ease),
+        filter 0.45s ease;
 }
 
 .portada-disco .portada-front {
-    opacity: 1;
     z-index: 2;
+    opacity: 1;
 }
 
 .portada-disco .portada-back {
-    opacity: 0;
-    transform: scale(1);
     z-index: 1;
+    opacity: 0;
 }
 
 .portada-disco:hover .portada-front {
     opacity: 0;
+    transform: scale(1.025);
 }
 
 .portada-disco:hover .portada-back {
     opacity: 1;
+    transform: scale(1.025);
 }
 
 
 /* =========================================================
-   NOMBRES DE PROYECTOS
+   13. NOMBRES DE PROYECTOS
 ========================================================= */
 
 .nombre-proyecto {
     position: absolute;
-
     left: 0;
     bottom: 0;
 
+    z-index: 5;
+
     width: 100%;
 
-    padding: 35px 20px 20px;
+    padding: 45px 20px 20px;
 
     background:
         linear-gradient(
             to top,
-            rgba(0, 0, 0, 0.9),
+            rgba(0, 0, 0, 0.94),
             rgba(0, 0, 0, 0)
         );
 
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
 
-    transition: 0.4s ease;
-
-    z-index: 10;
     pointer-events: none;
+
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s var(--ease);
 }
 
 .item:hover .nombre-proyecto {
@@ -451,161 +516,234 @@ nav a.is-active {
 
 .nombre-proyecto::before {
     content: "";
+
     display: block;
 
-    width: 0;
+    width: 25px;
     height: 2px;
 
     margin-bottom: 12px;
 
     background: var(--white);
 
-    transition: width 0.6s var(--ease-out) 0.1s;
+    transition: width 0.5s var(--ease);
 }
 
 .item:hover .nombre-proyecto::before {
-    width: 28px;
-}
-
-.nombre-proyecto h3,
-.nombre-proyecto p {
-    opacity: 0;
-    transform: translateY(8px);
-
-    transition:
-        opacity 0.5s ease,
-        transform 0.5s var(--ease-out);
+    width: 42px;
 }
 
 .nombre-proyecto h3 {
-    font-size: 18px;
-    margin-bottom: 5px;
-    transition-delay: 0.06s;
+    margin-bottom: 7px;
+
+    color: var(--white);
+
+    font-size: 17px;
+    font-weight: 700;
 }
 
 .nombre-proyecto p {
     color: #aaaaaa;
 
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 1.5px;
-
-    transition-delay: 0.14s;
-}
-
-.item:hover .nombre-proyecto h3,
-.item:hover .nombre-proyecto p {
-    opacity: 1;
-    transform: translateY(0);
+    text-transform: uppercase;
 }
 
 
 /* =========================================================
-   BOTÓN VER MÁS
+   14. LIKES
+========================================================= */
+
+/* Compatible con botones de like dentro de las tarjetas.
+   Se contemplan nombres habituales de clases. */
+
+.like-btn,
+.btn-like,
+.like-button {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+
+    z-index: 15;
+
+    width: 39px;
+    height: 39px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--white);
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s var(--ease),
+        color 0.3s ease;
+}
+
+.like-btn:hover,
+.btn-like:hover,
+.like-button:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.like-btn.liked,
+.btn-like.liked,
+.like-button.liked,
+.like-btn.active,
+.btn-like.active,
+.like-button.active {
+    color: #ff425e;
+}
+
+.like-btn svg,
+.btn-like svg,
+.like-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+.like-count {
+    position: absolute;
+    top: 58px;
+    right: 14px;
+
+    z-index: 15;
+
+    color: var(--white);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   15. VER MÁS
 ========================================================= */
 
 .ver-mas {
     display: flex;
     justify-content: center;
 
-    margin-top: 60px;
+    margin-top: 65px;
 }
 
 .btn-ver-mas {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
 
-    padding: 15px 42px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
 
-    border: 1px solid var(--white);
+    padding: 15px 40px;
+
+    border: 1px solid #777777;
 
     color: var(--white);
 
-    font-size: 13px;
-    font-weight: bold;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
 
     transition:
         color 0.35s ease,
-        letter-spacing 0.35s ease,
-        transform 0.35s var(--ease-out);
+        border-color 0.35s ease,
+        transform 0.35s var(--ease);
 }
 
 .btn-ver-mas::before {
     content: "";
 
     position: absolute;
-    left: 0;
-    top: 0;
-
-    width: 0;
-    height: 100%;
-
-    background: var(--white);
+    inset: 0;
 
     z-index: -1;
 
-    transition: width 0.3s ease;
+    background: var(--white);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.4s var(--ease);
 }
 
 .btn-ver-mas:hover {
     color: var(--background);
-    transform: translateY(-2px);
+    border-color: var(--white);
+
+    transform: translateY(-3px);
 }
 
 .btn-ver-mas:hover::before {
-    width: 100%;
+    transform: scaleX(1);
 }
 
 .btn-ver-mas:active {
-    transform: translateY(0) scale(0.97);
+    transform: scale(0.97);
 }
 
 
 /* =========================================================
-   SOBRE MÍ
+   16. SOBRE MÍ
 ========================================================= */
 
 #sobre-mi {
-    max-width: 900px;
-    margin: auto;
+    width: 100%;
+    max-width: 950px;
 
-    padding: 100px 40px;
+    margin: 0 auto;
+
+    padding: 110px 30px;
 
     text-align: center;
 }
 
 #sobre-mi h2 {
-    font-size: 35px;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
 #sobre-mi p {
-    color: #bdbdbd;
+    color: #aaaaaa;
 
-    font-size: 17px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 2;
 }
 
 
 /* =========================================================
-   VIDEOS — SECCIONES Y CATEGORÍAS
+   17. VIDEOS
 ========================================================= */
 
 .videos-subtitulo {
-    text-align: center;
+    margin-top: -40px;
+    margin-bottom: 55px;
 
     color: var(--muted);
 
-    font-size: 15px;
+    font-size: 13px;
     letter-spacing: 1px;
 
-    margin-top: -35px;
-    margin-bottom: 45px;
+    text-align: center;
 }
 
 .categoria-video {
-    margin-bottom: 80px;
+    margin-bottom: 90px;
 }
 
 .categoria-video:last-child {
@@ -613,28 +751,26 @@ nav a.is-active {
 }
 
 .categoria-video > h3 {
-    width: 100%;
+    margin: 0 auto 40px;
 
     text-align: center;
 
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 800;
     letter-spacing: 2px;
-
-    margin: 0 auto 60px;
 }
 
 
 /* =========================================================
-   SLIDER DE VIDEOS
+   18. SLIDER DE VIDEOS
 ========================================================= */
 
 .videos-slider {
     position: relative;
 
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 
     width: 100%;
 }
@@ -642,8 +778,8 @@ nav a.is-active {
 .videos-container {
     position: relative;
 
-    width: 85%;
-    max-width: 1000px;
+    width: 82%;
+    max-width: 1050px;
 }
 
 .video-item {
@@ -652,16 +788,19 @@ nav a.is-active {
     width: 100%;
     aspect-ratio: 16 / 9;
 
-    background: #161616;
+    overflow: hidden;
+
+    background: #111111;
 
     box-shadow:
-        0 0 0 1px #242424,
-        0 24px 50px rgba(0, 0, 0, 0.5);
+        0 0 0 1px var(--border),
+        0 25px 55px rgba(0, 0, 0, 0.45);
 }
 
 .video-item.activo {
     display: block;
-    animation: videoIn 0.7s var(--ease-out);
+
+    animation: videoIn 0.6s var(--ease);
 }
 
 .video-item iframe {
@@ -675,58 +814,65 @@ nav a.is-active {
 
 
 /* =========================================================
-   INFORMACIÓN DE VIDEOS
+   19. INFORMACIÓN DE VIDEOS
 ========================================================= */
 
 .video-info {
-    padding: 25px 15px 40px;
+    padding: 25px 15px 35px;
 
     text-align: center;
 }
 
 .video-info h3 {
+    margin-bottom: 9px;
+
     color: var(--white);
 
-    font-size: 1rem;
+    font-size: 16px;
     font-weight: 700;
-
-    margin-bottom: 8px;
 }
 
 .video-info p {
-    color: #888888;
-    font-size: 0.85rem;
+    color: var(--muted);
+
+    font-size: 12px;
+    letter-spacing: 0.5px;
 }
 
 
 /* =========================================================
-   BOTONES DEL SLIDER
+   20. CONTROLES DEL SLIDER
 ========================================================= */
 
 .slider-btn {
     position: absolute;
     top: 50%;
 
-    transform: translateY(-50%);
+    z-index: 20;
 
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translateY(-50%);
 
     border: 1px solid #444444;
 
-    background: #161616;
+    background: #151515;
     color: var(--white);
 
-    font-size: 25px;
+    font-size: 23px;
 
     cursor: pointer;
-    z-index: 20;
 
     transition:
         background 0.3s ease,
         color 0.3s ease,
         border-color 0.3s ease,
-        transform 0.35s var(--ease-out);
+        transform 0.3s var(--ease);
 }
 
 .slider-btn:hover {
@@ -734,11 +880,11 @@ nav a.is-active {
     color: var(--background);
     border-color: var(--white);
 
-    transform: translateY(-50%) scale(1.1);
+    transform: translateY(-50%) scale(1.08);
 }
 
 .slider-btn:active {
-    transform: translateY(-50%) scale(0.92);
+    transform: translateY(-50%) scale(0.94);
 }
 
 .slider-btn.izquierda {
@@ -751,27 +897,30 @@ nav a.is-active {
 
 
 /* =========================================================
-   FOOTER
+   21. FOOTER
 ========================================================= */
 
 footer {
-    background: var(--surface);
+    margin-top: 70px;
 
-    margin-top: 80px;
-    padding: 60px;
+    padding: 65px clamp(25px, 5vw, 75px);
+
+    background: #101010;
 
     border-top: 1px solid var(--border);
 }
 
 .footer-container {
-    max-width: 1400px;
-    margin: auto;
-
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
 
-    gap: 60px;
+    gap: 50px;
+
+    width: 100%;
+    max-width: var(--container);
+
+    margin: 0 auto;
 }
 
 .footer-col {
@@ -780,73 +929,73 @@ footer {
 }
 
 .footer-col h3 {
-    font-size: 18px;
-    letter-spacing: 1px;
+    margin-bottom: 22px;
 
-    margin-bottom: 20px;
+    color: var(--white);
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .footer-col p {
+    margin-bottom: 10px;
+
     color: var(--muted);
 
-    font-size: 14px;
-
-    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.7;
 
     transition:
         color 0.3s ease,
-        transform 0.3s var(--ease-out);
+        transform 0.3s ease;
 }
 
 .footer-col p:hover {
     color: var(--white);
-    transform: translateX(4px);
+    transform: translateX(3px);
 }
 
 
 /* =========================================================
-   REDES SOCIALES
+   22. REDES SOCIALES
 ========================================================= */
 
 .social {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 20px;
 }
 
 .social a {
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .social img {
-    width: 25px;
-    height: 25px;
+    display: block;
 
-    opacity: 0.7;
+    width: 24px;
+    height: 24px;
+
+    object-fit: contain;
+
+    opacity: 0.65;
 
     transition:
-        transform 0.4s var(--ease-out),
         opacity 0.3s ease,
-        filter 0.3s ease;
+        transform 0.3s var(--ease);
 }
 
-.social img:hover {
+.social a:hover img {
     opacity: 1;
-
-    transform: translateY(-4px) scale(1.15);
-
-    filter: drop-shadow(
-        0 6px 8px rgba(255, 255, 255, 0.18)
-    );
-}
-
-.social a:active img {
-    transform: translateY(-1px) scale(0.95);
+    transform: translateY(-4px);
 }
 
 
 /* =========================================================
-   ANIMACIONES DE APARICIÓN AL HACER SCROLL
+   23. ANIMACIONES DE SCROLL
 ========================================================= */
 
 .js-anim .rv:not(.in) {
@@ -854,21 +1003,20 @@ footer {
 }
 
 .js-anim .rv.in {
-    animation: revealUp 0.9s var(--ease-out) var(--d, 0ms) backwards;
+    animation: revealUp 0.85s var(--ease) var(--d, 0ms) backwards;
 }
 
 .js-anim h2.rv.in::after {
-    animation: lineGrow 0.9s var(--ease-out) 0.35s backwards;
+    animation: lineGrow 0.8s var(--ease) 0.25s backwards;
 }
 
 .js-anim .item.rv.in img {
-    animation: imgSettle 1.2s var(--ease-out) var(--d, 0ms) backwards;
+    animation: imgSettle 1s var(--ease) var(--d, 0ms) backwards;
 }
 
 
 /* =========================================================
-   INTRO DE PORTFOLIO
-   SOLO INDEX — UNA VEZ POR SESIÓN
+   24. INTRO
 ========================================================= */
 
 html.intro-on {
@@ -930,7 +1078,7 @@ html.intro-on h2.rv.in::after {
     align-items: center;
     justify-content: center;
 
-    gap: 26px;
+    gap: 25px;
 
     transition:
         opacity 0.35s ease,
@@ -943,11 +1091,11 @@ html.intro-on h2.rv.in::after {
 }
 
 .intro-logo {
-    width: 84px;
+    width: 80px;
 
     opacity: 0;
 
-    animation: introLogo 1s var(--ease-out) 0.1s forwards;
+    animation: introLogo 1s var(--ease) 0.1s forwards;
 }
 
 .intro-name {
@@ -967,7 +1115,7 @@ html.intro-on h2.rv.in::after {
 
     transform: translateY(115%);
 
-    animation: introLetter 0.8s var(--ease-out) forwards;
+    animation: introLetter 0.8s var(--ease) forwards;
     animation-delay: calc(0.55s + var(--i) * 45ms);
 }
 
@@ -977,12 +1125,13 @@ html.intro-on h2.rv.in::after {
 
     overflow: hidden;
 
-    background: #2a2a2a;
+    background: #292929;
 }
 
 .intro-line i {
     display: block;
 
+    width: 100%;
     height: 100%;
 
     background: var(--white);
@@ -995,34 +1144,54 @@ html.intro-on h2.rv.in::after {
 
 
 /* =========================================================
-   KEYFRAMES
+   25. KEYFRAMES
 ========================================================= */
 
 @keyframes headerIn {
     from {
-        transform: translateY(-100%);
         opacity: 0;
+        transform: translateY(-100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
 @keyframes heroIn {
     from {
         opacity: 0;
-        transform: translateY(28px);
-        filter: blur(6px);
+        transform: translateY(25px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
     }
 }
 
 @keyframes revealUp {
     from {
         opacity: 0;
-        transform: translateY(34px);
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
 @keyframes imgSettle {
     from {
-        transform: scale(1.08);
+        transform: scale(1.07);
+    }
+
+    to {
+        transform: scale(1);
     }
 }
 
@@ -1030,12 +1199,21 @@ html.intro-on h2.rv.in::after {
     from {
         transform: scaleX(0);
     }
+
+    to {
+        transform: scaleX(1);
+    }
 }
 
 @keyframes videoIn {
     from {
         opacity: 0;
-        transform: translateY(10px) scale(0.985);
+        transform: translateY(12px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }
 
@@ -1065,25 +1243,25 @@ html.intro-on h2.rv.in::after {
 
 
 /* =========================================================
-   ACCESIBILIDAD — FOCUS
+   26. FOCUS Y ACCESIBILIDAD
 ========================================================= */
 
-nav a:focus-visible,
-.slider-btn:focus-visible,
-.btn-ver-mas:focus-visible,
-.social a:focus-visible {
-    outline: 1px solid var(--white);
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--white);
     outline-offset: 5px;
 }
 
 
 /* =========================================================
-   TABLET
+   27. TABLETS
 ========================================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
-    /* HEADER */
+    :root {
+        --header-height: 72px;
+    }
 
     header {
         padding: 12px 25px;
@@ -1094,7 +1272,66 @@ nav a:focus-visible,
     }
 
     nav a {
-        font-size: 11px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #visuales,
+    #discos,
+    #singles,
+    #videos {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .videos-container {
+        width: 84%;
+    }
+
+    .footer-container {
+        flex-wrap: wrap;
+        gap: 45px;
+    }
+}
+
+
+/* =========================================================
+   28. MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    :root {
+        --header-height: 66px;
+    }
+
+    header {
+        min-height: var(--header-height);
+
+        padding: 10px 16px;
+
+        gap: 12px;
+    }
+
+    .logo img {
+        width: 48px;
+    }
+
+    nav ul {
+        gap: clamp(9px, 2.5vw, 16px);
+    }
+
+    nav a {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    nav a::after {
+        bottom: -5px;
     }
 
 
@@ -1102,12 +1339,19 @@ nav a:focus-visible,
 
     #hero,
     #hero-proyectos {
-        min-height: 35vh;
+        min-height: 340px;
+        padding: 75px 20px;
     }
 
     #hero h1,
     #hero-proyectos h1 {
-        font-size: 42px;
+        font-size: clamp(34px, 9vw, 48px);
+        letter-spacing: -1.5px;
+    }
+
+    #hero p,
+    #hero-proyectos p {
+        font-size: 13px;
     }
 
 
@@ -1117,29 +1361,81 @@ nav a:focus-visible,
     #discos,
     #singles,
     #videos {
-        padding: 60px 25px;
+        padding: 65px 18px;
     }
 
     #visuales h2,
     #discos h2,
     #singles h2,
     #videos h2 {
-        font-size: 28px;
+        margin-bottom: 40px;
+        font-size: 26px;
     }
 
 
     /* GALERÍAS */
 
     .galeria {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .item {
+        border-radius: 2px;
+    }
+
+    .nombre-proyecto {
+        padding: 30px 10px 12px;
+    }
+
+    .nombre-proyecto h3 {
+        font-size: 12px;
+    }
+
+    .nombre-proyecto p {
+        font-size: 9px;
+        letter-spacing: 0.8px;
+    }
+
+
+    /* LIKES */
+
+    .like-btn,
+    .btn-like,
+    .like-button {
+        top: 8px;
+        right: 8px;
+
+        width: 32px;
+        height: 32px;
+    }
+
+    .like-btn svg,
+    .btn-like svg,
+    .like-button svg {
+        width: 16px;
+        height: 16px;
+    }
+
+
+    /* SOBRE MÍ */
+
+    #sobre-mi {
+        padding: 75px 22px;
+    }
+
+    #sobre-mi p {
+        font-size: 14px;
     }
 
 
     /* VIDEOS */
 
-    .videos-container {
-        width: 85%;
+    .videos-subtitulo {
+        margin-top: -20px;
+        margin-bottom: 35px;
+
+        font-size: 12px;
     }
 
     .categoria-video {
@@ -1147,127 +1443,136 @@ nav a:focus-visible,
     }
 
     .categoria-video > h3 {
-        margin-bottom: 40px;
-        font-size: 21px;
+        margin-bottom: 30px;
+        font-size: 17px;
+    }
+
+    .videos-container {
+        width: 86%;
     }
 
     .slider-btn {
-        width: 38px;
-        height: 38px;
-        font-size: 20px;
+        width: 30px;
+        height: 35px;
+        font-size: 17px;
+    }
+
+    .video-info {
+        padding: 18px 8px 25px;
+    }
+
+    .video-info h3 {
+        font-size: 13px;
+    }
+
+    .video-info p {
+        font-size: 11px;
     }
 
 
     /* FOOTER */
 
     footer {
-        padding: 45px 25px;
+        margin-top: 40px;
+        padding: 45px 22px;
     }
 
     .footer-container {
         flex-direction: column;
         gap: 35px;
     }
-}
 
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 480px) {
-
-    /* HEADER */
-
-    header {
-        padding: 12px 15px;
-    }
-
-    .logo img {
-        width: 55px;
-    }
-
-    nav ul {
-        gap: 12px;
-    }
-
-    nav a {
-        font-size: 9px;
-        letter-spacing: 1px;
-    }
-
-
-    /* HERO */
-
-    #hero h1,
-    #hero-proyectos h1 {
-        font-size: 36px;
-    }
-
-    #hero p,
-    #hero-proyectos p {
-        font-size: 14px;
-    }
-
-
-    /* SECCIONES */
-
-    #visuales,
-    #discos,
-    #singles,
-    #videos {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-
-    /* GALERÍAS */
-
-    .galeria {
-        grid-template-columns: 1fr;
-    }
-
-
-    /* VIDEOS */
-
-    .videos-container {
-        width: 80%;
-    }
-
-    .categoria-video {
-        margin-bottom: 55px;
-    }
-
-    .categoria-video > h3 {
-        font-size: 18px;
-        margin-bottom: 30px;
-    }
-
-    .video-info {
-        padding: 20px 10px 30px;
-    }
-
-    .slider-btn {
-        width: 32px;
-        height: 32px;
-        font-size: 16px;
+    .footer-col h3 {
+        margin-bottom: 15px;
     }
 
 
     /* INTRO */
 
     .intro-logo {
-        width: 68px;
+        width: 65px;
     }
 
     .intro-center {
         gap: 20px;
     }
+
+    .intro-name {
+        font-size: clamp(17px, 5vw, 26px);
+    }
+
 }
 
 
 /* =========================================================
-   MENOS MOVIMIENTO
+   29. MOBILE PEQUEÑO
+========================================================= */
+
+@media (max-width: 360px) {
+
+    header {
+        padding: 9px 10px;
+    }
+
+    .logo img {
+        width: 40px;
+    }
+
+    nav ul {
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .galeria {
+        gap: 7px;
+    }
+
+    .videos-container {
+        width: 83%;
+    }
+
+}
+
+
+/* =========================================================
+   30. HOVER SOLO EN DISPOSITIVOS COMPATIBLES
+========================================================= */
+
+@media (hover: none) {
+
+    .item:hover img {
+        transform: none;
+        filter: none;
+    }
+
+    .item:hover::after {
+        opacity: 0;
+    }
+
+    .item:hover .nombre-proyecto {
+        opacity: 1;
+        transform: none;
+    }
+
+    .item:hover .nombre-proyecto h3,
+    .item:hover .nombre-proyecto p {
+        opacity: 1;
+        transform: none;
+    }
+
+    .nombre-proyecto {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   31. REDUCIR MOVIMIENTO
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1279,7 +1584,8 @@ nav a:focus-visible,
     *,
     *::before,
     *::after {
-        animation: none !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
 
@@ -1287,8 +1593,4 @@ nav a:focus-visible,
         opacity: 1;
     }
 
-    .item:hover,
-    .item:hover img {
-        transform: none;
-    }
 }
